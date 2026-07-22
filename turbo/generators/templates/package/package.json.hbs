@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "license": "ISC",
-  "main": "index.ts",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "dev": "Script for persistent dev server",
     "build": "Script for building the package",
