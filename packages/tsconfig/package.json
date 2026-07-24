@@ -2,7 +2,7 @@
   "name": "@repo/tsconfig",
   "version": "0.0.0",
   "private": true,
-  "license": "ISC",
+  "license": "UNLICENSED",
   "exports": {
     ".": "./base.json"
   }

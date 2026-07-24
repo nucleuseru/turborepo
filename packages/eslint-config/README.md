@@ -258,10 +258,4 @@ The configuration automatically uses `process.cwd()` to find your project's Type
 - **TypeScript**: v6.0+
 - **Node.js**: v24+
 
-## License
-
-ISC
-
----
-
 Part of the [Turborepo Template](../../README.md) monorepo

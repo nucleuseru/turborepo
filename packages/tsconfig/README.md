@@ -66,10 +66,4 @@ The base configuration is optimized for modern development with the following ke
 3. **Implicit Overrides**: If you need to change a specific setting (e.g., `target`), override it in your local `tsconfig.json`.
 4. **Consistency**: Use the same base for both apps and internal packages to ensure compatible type checking.
 
-## License
-
-ISC
-
----
-
 Part of the [Turborepo Template](../../README.md) monorepo

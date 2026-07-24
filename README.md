@@ -151,10 +151,4 @@ Global environment variables can be configured in `turbo.json` under `globalEnv`
 
 - `NODE_ENV` - Automatically available to all tasks
 
-## License
-
-ISC
-
----
-
 Built with ❤️ using Turborepo

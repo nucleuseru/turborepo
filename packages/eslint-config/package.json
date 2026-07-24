@@ -2,7 +2,7 @@
   "name": "@repo/eslint-config",
   "version": "0.0.0",
   "private": true,
-  "license": "ISC",
+  "license": "UNLICENSED",
   "type": "module",
   "exports": {
     ".": "./base.js",
