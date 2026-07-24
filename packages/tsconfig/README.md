@@ -38,8 +38,7 @@ Extend the shared configuration in your project's `tsconfig.json`:
   "compilerOptions": {
     "outDir": "dist"
   },
-  "include": ["src"],
-  "exclude": ["node_modules"]
+  "include": ["src"]
 }
 ```
 

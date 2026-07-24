@@ -11,7 +11,7 @@ This package provides pre-configured ESLint setups using the new [flat config fo
 | Configuration    | Description                                   | Use Case                                 |
 | ---------------- | --------------------------------------------- | ---------------------------------------- |
 | `base`           | Base configuration with TypeScript + Prettier | Backend services, CLIs, shared utilities |
-| `next`           | Next.js with Turbo and React Compiler         | Next.js applications                     |
+| `next`           | Next.js with Turbo                            | Next.js applications                     |
 | `expo`           | Expo/React Native with Turbo                  | React Native mobile apps                 |
 | `nest`           | NestJS with Turbo                             | NestJS backend applications              |
 | `convex`         | Convex backend functions                      | Convex serverless functions              |
@@ -44,7 +44,6 @@ Ideal for backend services, Node.js applications, and shared utilities.
 - ESLint recommended rules
 - TypeScript strict + stylistic type checking
 - Prettier integration
-- Gitignore-aware (respects `.gitignore`)
 - Project service for type-aware linting
 
 **eslint.config.mjs:**
@@ -57,7 +56,7 @@ export default config;
 
 ### Next.js Configuration
 
-Optimized for Next.js applications with Web Vitals and React Compiler support.
+Optimized for Next.js applications with Web Vitals support.
 
 **Features:**
 
@@ -65,7 +64,6 @@ Optimized for Next.js applications with Web Vitals and React Compiler support.
 - Next.js core web vitals rules
 - Next.js TypeScript rules
 - Turborepo optimization rules
-- React Compiler recommended rules
 
 **eslint.config.mjs:**
 
@@ -84,7 +82,6 @@ For Expo/React Native mobile applications.
 - All base configuration features
 - Expo-specific rules and utilities
 - React and React Hooks rules
-- React Compiler support
 - Turborepo optimization
 - Disabled `no-require-imports` for React Native compatibility
 
@@ -140,7 +137,6 @@ For developing internal React libraries and component packages.
 - All base configuration features
 - React recommended rules
 - React Hooks latest rules
-- React Compiler support
 - Automatic React version detection
 - Modern React (no JSX pragma required)
 
@@ -158,12 +154,11 @@ export default config;
 
 All configurations extend the base setup which includes:
 
-1. **Gitignore Integration** - Automatically respects `.gitignore` patterns
-2. **Global Ignores** - Excludes `eslint.config.mjs` from linting
-3. **ESLint Recommended** - Core ESLint rules
-4. **TypeScript ESLint** - Strict and stylistic type-checked rules
-5. **Prettier Integration** - Ensures Prettier and ESLint play nicely together
-6. **Project Service** - Type-aware linting using your `tsconfig.json`
+1. **Global Ignores** - Excludes `eslint.config.mjs` from linting
+2. **ESLint Recommended** - Core ESLint rules
+3. **TypeScript ESLint** - Strict and stylistic type-checked rules
+4. **Prettier Integration** - Ensures Prettier and ESLint play nicely together
+5. **Project Service** - Type-aware linting using your `tsconfig.json`
 
 ### Framework-Specific Additions
 
@@ -171,7 +166,6 @@ All configurations extend the base setup which includes:
 
 - `eslint-config-next/core-web-vitals`
 - `eslint-config-next/typescript`
-- `eslint-plugin-react-compiler`
 
 #### Expo (`expo.js`)
 
@@ -183,7 +177,6 @@ All configurations extend the base setup which includes:
 
 - `eslint-plugin-react` (flat recommended)
 - `eslint-plugin-react-hooks` (recommended-latest)
-- `eslint-plugin-react-compiler`
 - Disables legacy JSX pragma rules
 
 #### Convex (`convex.js`)
@@ -198,7 +191,6 @@ All configurations extend the base setup which includes:
 - `typescript-eslint` - TypeScript linting
 - `eslint-plugin-prettier` - Prettier integration
 - `eslint-config-prettier` - Disables conflicting rules
-- `eslint-config-flat-gitignore` - Gitignore support
 
 ### Framework-Specific
 
@@ -206,7 +198,6 @@ All configurations extend the base setup which includes:
 - `eslint-config-expo` - Expo/React Native rules
 - `eslint-plugin-react` - React rules
 - `eslint-plugin-react-hooks` - React Hooks rules
-- `eslint-plugin-react-compiler` - React Compiler rules
 - `@convex-dev/eslint-plugin` - Convex rules
 
 ## Extending Configurations
@@ -263,9 +254,9 @@ The configuration automatically uses `process.cwd()` to find your project's Type
 
 ## Version Compatibility
 
-- **ESLint**: v9+ (flat config format)
-- **TypeScript**: v5.9+
-- **Node.js**: v20+
+- **ESLint**: v10+ (flat config format)
+- **TypeScript**: v6.0+
+- **Node.js**: v24+
 
 ## License
 
