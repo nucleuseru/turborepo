@@ -19,6 +19,9 @@
     "dev": {
       "persistent": true,
       "cache": false
+    },
+    "codegen": {
+      "cache": false
     }
   }
 }

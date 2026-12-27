@@ -12,13 +12,22 @@
     "build/**",
     ".turbo/**",
     ".next/**",
+    "**/.next/**",
+    ".expo/**",
+    "**/.expo/**",
+    "coverage/**",
+    "**/coverage/**",
+    "packages/convex/src/_generated/**",
+    "**/next-env.d.ts",
+    "**/uniwind-types.d.ts",
     "node_modules/**",
     ".agents/**",
     "graphify-out/**"
   ],
   "rules": {
     "no-underscore-dangle": ["warn", { "allow": ["_tag"] }],
-    "unicorn/no-array-sort": "off"
+    "unicorn/no-array-sort": "off",
+    "effecttsgo/unstable-api-usage": "off"
   },
   "env": {
     "builtin": true

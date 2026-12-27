@@ -1,10 +1,28 @@
 {
   // This file is JSONC: fallow reads these comments; generic JSON tools may not.
-  "entry": ["src/index.{ts,tsx,js,jsx,mjs}", "src/main.{ts,tsx,js,jsx,mjs}"],
-  "ignorePatterns": [".agents/**", "graphify-out/**", ".turbo/**"],
-  // Starter monorepo: effect is installed at the root before apps/packages are added.
-  // Remove once workspace packages import it directly.
-  "ignoreDependencies": ["effect"],
+  "entry": [
+    "src/index.{ts,tsx,js,jsx,mjs}",
+    "src/main.{ts,tsx,js,jsx,mjs}",
+    "src/server.{ts,tsx,js,jsx,mjs}",
+    "src/app/**/*.{ts,tsx}",
+    "packages/convex/src/*.{ts,tsx}",
+    "metro.config.{js,cjs,mjs}",
+    "jest.config.{js,cjs,mjs}",
+    "postcss.config.{js,cjs,mjs}",
+    "next.config.{ts,js,mjs}",
+    "vitest.config.{ts,js,mjs}",
+    "vitest.setup.{ts,js,mjs}"
+  ],
+  "ignorePatterns": [
+    ".agents/**",
+    "graphify-out/**",
+    ".turbo/**",
+    "**/.next/**",
+    "**/.expo/**",
+    "packages/convex/src/_generated/**"
+  ],
+  // Configured shadcn/ui icon library in apps/web/components.json (not yet imported by starter page)
+  "ignoreDependencies": ["lucide-react"],
   "workspaces": {
     "patterns": ["apps/*", "packages/*"]
   },

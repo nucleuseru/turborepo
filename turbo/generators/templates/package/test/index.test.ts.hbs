@@ -1,0 +1,12 @@
+import { assert, describe, it } from "@effect/vitest";
+import { Effect } from "effect";
+
+import { PACKAGE_NAME } from "../src/index.ts";
+
+describe("{{packageShortName}}", () => {
+  it.effect("exports its package name", () =>
+    Effect.gen(function* () {
+      assert.strictEqual(PACKAGE_NAME, "@repo/{{packageShortName}}");
+    }),
+  );
+});

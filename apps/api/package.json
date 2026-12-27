@@ -1,0 +1,23 @@
+{
+  "name": "@repo/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "build": "esbuild src/server.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/server.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@effect/platform-node": "^4.2.2",
+    "@repo/shared": "workspace:*",
+    "effect": "^4.2.2"
+  },
+  "devDependencies": {
+    "@effect/vitest": "^4.2.2",
+    "esbuild": "^0.25.0",
+    "vitest": "^5.1.2"
+  }
+}

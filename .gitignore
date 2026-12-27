@@ -23,9 +23,12 @@ coverage
 
 # Build Outputs
 .next/
+.expo/
 out/
 build
 dist
+next-env.d.ts
+uniwind-types.d.ts
 
 
 # Debug

@@ -153,6 +153,18 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
           templateFile: "templates/package/src/index.ts.hbs",
           data,
         },
+        {
+          type: "add",
+          path: "packages/{{dirName}}/vitest.config.ts",
+          templateFile: "templates/package/vitest.config.ts.hbs",
+          data,
+        },
+        {
+          type: "add",
+          path: "packages/{{dirName}}/test/index.test.ts",
+          templateFile: "templates/package/test/index.test.ts.hbs",
+          data,
+        },
         () =>
           runWorkspaceSync(
             [{ command: "pnpm", args: ["install", "--offline"] }],
