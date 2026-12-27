@@ -8,7 +8,6 @@
     "packages/convex/src/*.{ts,tsx}",
     "metro.config.{js,cjs,mjs}",
     "jest.config.{js,cjs,mjs}",
-    "postcss.config.{js,cjs,mjs}",
     "next.config.{ts,js,mjs}",
     "vitest.config.{ts,js,mjs}",
     "vitest.setup.{ts,js,mjs}"
@@ -21,15 +20,13 @@
     "**/.expo/**",
     "packages/convex/src/_generated/**"
   ],
-  // Configured shadcn/ui icon library in apps/web/components.json (not yet imported by starter page)
-  "ignoreDependencies": ["lucide-react"],
+  // Configured shadcn/ui icon library (apps/web/components.json) and Turbopack CSS loader (apps/web/next.config.ts)
+  "ignoreDependencies": ["@phosphor-icons/react", "@tailwindcss/turbopack"],
   "workspaces": {
     "patterns": ["apps/*", "packages/*"]
   },
   "duplication": {
-    // Seed override: changed from default 2 to 3 to hide pair-only clones
-    // on a first run. Lower to 2 to report every duplicate pair.
-    "minOccurrences": 3
+    "minOccurrences": 2
   },
   "rules": {}
 }

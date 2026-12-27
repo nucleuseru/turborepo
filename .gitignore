@@ -29,6 +29,7 @@ build
 dist
 next-env.d.ts
 uniwind-types.d.ts
+*.tsbuildinfo
 
 
 # Debug

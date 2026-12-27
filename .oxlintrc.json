@@ -24,6 +24,27 @@
     ".agents/**",
     "graphify-out/**"
   ],
+  "overrides": [
+    {
+      "files": ["apps/web/**/*.{ts,tsx}"],
+      "plugins": ["typescript", "unicorn", "oxc", "effecttsgo", "react", "jsx-a11y", "nextjs"],
+      "rules": {
+        "react/react-in-jsx-scope": "off"
+      }
+    },
+    {
+      "files": ["apps/native/**/*.{ts,tsx}"],
+      "plugins": ["typescript", "unicorn", "oxc", "effecttsgo", "react"],
+      "rules": {
+        "react/react-in-jsx-scope": "off"
+      }
+    }
+  ],
+  "settings": {
+    "next": {
+      "rootDir": ["apps/web"]
+    }
+  },
   "rules": {
     "no-underscore-dangle": ["warn", { "allow": ["_tag"] }],
     "unicorn/no-array-sort": "off",

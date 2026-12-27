@@ -15,8 +15,10 @@ turborepo/
 │   └── convex/            # @repo/convex — Convex schema & functions in src/ (convex.json) + convex-test (edge-runtime)
 ├── turbo/generators/      # Custom @turbo/gen package generator (includes Vitest setup)
 ├── .agents/
-│   ├── rules/             # Workspace rules (meta, fallow, graphify)
-│   └── skills/            # Official agent skills (Effect, Fallow, Convex, Expo, Uniwind, Vercel, Better Auth, TanStack Query)
+│   ├── rules/             # Workspace rules (meta, expo, fallow, graphify)
+│   └── skills/            # Official agent skills (Effect, Fallow, Convex, Expo, Uniwind, shadcn, Vercel, Better Auth, TanStack Query)
+├── .githooks/             # Tracked git hooks (fallow pre-commit, graphify post-*)
+├── .github/workflows/     # CI workflow (pnpm verify && pnpm build)
 ├── .oxfmtrc.json          # oxfmt formatter configuration
 ├── .oxlintrc.json         # oxlint linter configuration
 ├── .fallowrc.json         # fallow dead-code & PR audit configuration
@@ -46,7 +48,9 @@ pnpm test             # Run all tests (Vitest + jest-expo)
 pnpm lint             # Lint with oxlint (includes effecttsgo type-aware rules)
 pnpm format           # Format files with oxfmt --write
 pnpm format:check     # Check formatting without writing
+pnpm verify           # Run format:check, lint, typecheck, and test
 pnpm fallow:audit     # Run fallow audit against main
+pnpm hooks:install    # Point git core.hooksPath at .githooks
 pnpm gen              # Run Turborepo generator interactively
 pnpm clean            # Remove node_modules and run clean tasks
 ```
@@ -68,3 +72,11 @@ pnpm turbo gen package --args <name>
 ```
 
 Scaffolds a `@repo/<name>` TypeScript package under `packages/` extending `../../tsconfig.base.json` with Effect + `@effect/vitest` tests preconfigured.
+
+## New Project Checklist
+
+1. Run `pnpm install` (installs dependencies, patches `effect-tsgo`, and activates `.githooks/`).
+2. Rename project identifiers in `apps/native/app.json` (`name`, `slug`, `scheme`), root `package.json`, and `README.md`.
+3. Choose your backend (`apps/api` and/or `packages/convex`), remove any unused workspace and its corresponding `.agents/skills/*` folders.
+4. Replace or remove the disposable `task*` example files once the first real feature lands.
+5. Add new environment variables to workspace `.env.example` files and run `pnpm verify`.

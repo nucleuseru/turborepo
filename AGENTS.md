@@ -1,12 +1,24 @@
 # Monorepo Agent Instructions
 
-This repository is a pnpm + Turborepo monorepo with apps under `apps/` and shared packages under `packages/`.
+pnpm + Turborepo monorepo (`apps/*`, `packages/*`).
 
-- **Defaults**: Always use **Better Auth** for authentication, **TanStack Query** (`@tanstack/react-query`) for data fetching when not using Convex as the backend, and **shadcn/ui** for web UI components.
+## Rules
 
-# Learning more about Effect
+Read and follow the workspace rules in `.agents/rules/`:
 
-This repository uses the Effect Typescript library.
+- `.agents/rules/meta.md` — Stack, workspace map, tooling, and verification
+- `.agents/rules/expo.md` — Native UI and icon conventions for `apps/native`
+- `.agents/rules/fallow.md` — Dead-code, coupling, and PR audit workflow
+- `.agents/rules/graphify.md` — Knowledge graph queries and updates
+
+## Non-Negotiables
+
+- Use `pnpm` / `pnpm dlx` (not `npm`, `npx`, `yarn`).
+- Verify changes with `pnpm verify` (`format:check`, `lint`, `typecheck`, `test`).
+- Git hooks live in `.githooks/` (activated via `pnpm install` / `pnpm hooks:install`). Do not bypass with `--no-verify`.
+- Do not hand-edit generated files: `packages/convex/src/_generated/**`, `next-env.d.ts`, `uniwind-types.d.ts`.
+
+## Effect
 
 Before writing any Effect code, first read `node_modules/effect/AGENTS.md`
 **completely**, and follow the links in the file when required.

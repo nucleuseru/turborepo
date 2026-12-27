@@ -48,9 +48,9 @@
     "semantic_hash": "ade5bdfd51522c93c23d13a26d878e31"
   },
   ".fallowrc.json": {
-    "mtime": 1798379289.2275517,
-    "seen": 1798379315.6606135,
-    "ast_hash": "0ed5bab0fc022d34fee4a420b4e94c2f",
+    "mtime": 1798380823.212067,
+    "seen": 1798380833.0691042,
+    "ast_hash": "ef91c34656122b540bed7280a398ebd6",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "apps/web/src/components/ui/button.tsx": {
-    "mtime": 1798380750.984862,
-    "seen": 1798380778.2034943,
-    "ast_hash": "93d7244295771de71e4e0a5a33dabf32",
+    "mtime": 1798380823.205067,
+    "seen": 1798380833.0692134,
+    "ast_hash": "924bb13299b56b20ebc764a44b45b482",
     "semantic_hash": ""
   },
   "apps/web/src/lib/utils.ts": {

@@ -4,6 +4,17 @@
   "sortTailwindcss": {
     "functions": ["cn", "cva"]
   },
+  "overrides": [
+    {
+      "files": ["apps/web/**"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "./apps/web/src/app/globals.css",
+          "functions": ["cn", "cva"]
+        }
+      }
+    }
+  ],
   "ignorePatterns": [
     "dist/**",
     "**/dist/**",
