@@ -1,15 +1,9 @@
 {
-  ".vscode/settings.json": {
-    "mtime": 1798375629.4595163,
-    "seen": 1798375740.1325402,
-    "ast_hash": "1b6bcf72793e80fa60137fdd5f6c1007",
-    "semantic_hash": "1b6bcf72793e80fa60137fdd5f6c1007"
-  },
   "package.json": {
-    "mtime": 1798375629.4595163,
-    "seen": 1798375740.1325426,
-    "ast_hash": "4c945837c8297bb99c40e4a80e43e8f7",
-    "semantic_hash": "4c945837c8297bb99c40e4a80e43e8f7"
+    "mtime": 1798377576.2649684,
+    "seen": 1798378224.4950082,
+    "ast_hash": "1fe05cc45d32d416cbcf5517077f8709",
+    "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
     "mtime": 1798375629.4596744,
@@ -30,10 +24,10 @@
     "semantic_hash": "f654c3ebeb9ba299c97219acf6d60497"
   },
   "README.md": {
-    "mtime": 1798375629.4595163,
-    "seen": 1798375740.132554,
-    "ast_hash": "106728a76706e71101c8c25901801063",
-    "semantic_hash": "106728a76706e71101c8c25901801063"
+    "mtime": 1798376822.5689042,
+    "seen": 1798378224.4950252,
+    "ast_hash": "0e3b9c2090ee07f24980f1cf63ac06a8",
+    "semantic_hash": ""
   },
   ".oxfmtrc.json": {
     "mtime": 1798376521.2230515,
@@ -42,9 +36,9 @@
     "semantic_hash": ""
   },
   ".oxlintrc.json": {
-    "mtime": 1798376521.2340515,
-    "seen": 1798376526.717222,
-    "ast_hash": "008e5fbd19ad0962f13d897f5d4aefe8",
+    "mtime": 1798376813.50588,
+    "seen": 1798378224.4950051,
+    "ast_hash": "e01539d5aebd98f00c885cfede3cf87a",
     "semantic_hash": ""
   },
   "tsconfig.base.json": {
@@ -53,10 +47,22 @@
     "ast_hash": "ade5bdfd51522c93c23d13a26d878e31",
     "semantic_hash": "ade5bdfd51522c93c23d13a26d878e31"
   },
+  ".fallowrc.json": {
+    "mtime": 1798377576.2909684,
+    "seen": 1798378224.4949908,
+    "ast_hash": "fc5380c38d2357175f4e0bb87d8a1d52",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1798377104.019693,
+    "seen": 1798378224.4950144,
+    "ast_hash": "59e69251395858981ff74d1bfadd7a36",
+    "semantic_hash": ""
+  },
   "pnpm-lock.yaml": {
-    "mtime": 1798375629.4596744,
-    "seen": 1798376526.717262,
-    "ast_hash": "1cd57369ed715699f874946f18b76d4e",
+    "mtime": 1798377576.2589684,
+    "seen": 1798378224.4950275,
+    "ast_hash": "a80a06e09d9a2e07cd131af7ebb74cf0",
     "semantic_hash": ""
   }
 }
