@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
-  "plugins": ["typescript", "unicorn", "oxc"],
+  "extends": ["./node_modules/@effect/tsgo/oxlint-presets/recommended.json"],
+  "plugins": ["typescript", "unicorn", "oxc", "effecttsgo"],
   "categories": {
     "correctness": "error",
     "suspicious": "warn"

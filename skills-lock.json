@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "effect-ts": {
+      "commit": "155c50c911f9c99c294ef8a4461981c5bbe6453e",
+      "computedHash": "0e5d926566561f7fe206f5f60c1c53e21d1519fd6de8408a7e3c9934d55ad04f",
+      "skillPath": "skills/effect-ts/SKILL.md",
+      "source": "Effect-TS/skills",
+      "sourceType": "github"
+    },
+    "fallow": {
+      "commit": "99f7ecfb8fe6c8872a4a37eddffa172ef41dbff9",
+      "computedHash": "f049ece0bb1cc744d6f93dff7f29b52430b3a949182b8487ff5455b1756e18c4",
+      "skillPath": "fallow/skills/fallow/SKILL.md",
+      "source": "fallow-rs/fallow-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

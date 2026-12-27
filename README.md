@@ -2,7 +2,7 @@ A modern monorepo powered by [Turborepo](https://turborepo.dev/), [pnpm](https:/
 
 ## Overview
 
-This is a monorepo template configured with fast Rust/native tooling (`oxfmt` and `oxlint`), TypeScript 7 with `@effect/tsgo` and `@effect/language-service`, and Turborepo task orchestration and generators.
+This is a monorepo template configured with fast Rust/native tooling (`oxfmt` and `oxlint`), Effect v4, TypeScript 7 with `@effect/tsgo` (LSP and type-aware lint rules), and Turborepo task orchestration and generators.
 
 ## Project Structure
 
@@ -21,7 +21,7 @@ turborepo/
 
 - **Build System**: [Turborepo](https://turborepo.dev/) v2.11.13
 - **Package Manager**: [pnpm](https://pnpm.io/) v12.21.0
-- **Language**: [TypeScript](https://www.typescriptlang.org/) v7.0.2 with `@effect/tsgo` & `@effect/language-service`
+- **Language**: [TypeScript](https://www.typescriptlang.org/) v7.0.2 with [Effect](https://effect.website/) v4 and `@effect/tsgo`
 - **Code Quality**:
   - `oxlint` v1.94.0 (`typescript`, `unicorn`, `oxc` plugins)
   - `oxfmt` v0.79.0 (import sorting & Tailwind CSS class sorting)
@@ -64,7 +64,7 @@ Scaffolds a new `@repo/<name>` TypeScript package under `packages/` extending `.
 
 ## Tooling Configuration
 
-- **`tsconfig.base.json`**: Strict TypeScript 7 base config (`ES2022` target, `ESNext` module, `bundler` resolution, `verbatimModuleSyntax`, `noUncheckedIndexedAccess`, `@effect/language-service` plugin).
-- **`.oxlintrc.json`**: Uses `@effect/tsgo/oxlint-schema.json` with `typescript`, `unicorn`, and `oxc` plugins (`correctness: "error"`, `suspicious: "warn"`).
+- **`tsconfig.base.json`**: Strict TypeScript 7 base config (`ES2022` target, `ESNext` module, `bundler` resolution, `verbatimModuleSyntax`, `noUncheckedIndexedAccess`, Effect language service plugin via `@effect/tsgo`).
+- **`.oxlintrc.json`**: Uses `@effect/tsgo/oxlint-schema.json`, extends `@effect/tsgo/oxlint-presets/recommended.json` (type-aware `effecttsgo` rules), with `typescript`, `unicorn`, and `oxc` plugins (`correctness: "error"`, `suspicious: "warn"`).
 - **`.oxfmtrc.json`**: Enables `sortImports` and `sortTailwindcss` (`cn`, `cva`).
 - **`turbo.json`**: Orchestrates `build`, `typecheck`, `test`, `clean`, and `dev` tasks.

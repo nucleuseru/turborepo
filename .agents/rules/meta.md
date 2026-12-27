@@ -9,7 +9,7 @@ This project uses the following technologies and tools. All contributions and op
 - **Package Manager**: pnpm
 - **Monorepo Management**: Turborepo
 - **Runtime Environment**: Node.js
-- **Tooling**: `oxfmt`, `oxlint`, TypeScript 7 (`@effect/tsgo`, `@effect/language-service`)
+- **Tooling**: `oxfmt`, `oxlint`, TypeScript 7 (`@effect/tsgo`), `effect`, `fallow`
 
 ## Development Guidelines
 

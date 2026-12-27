@@ -174,10 +174,11 @@ settings:
 importers:
 
   .:
+    dependencies:
+      effect:
+        specifier: ^4.2.2
+        version: 4.2.2
     devDependencies:
-      '@effect/language-service':
-        specifier: ^0.87.5
-        version: 0.87.5
       '@effect/tsgo':
         specifier: 0.73.4
         version: 0.73.4
@@ -204,10 +205,6 @@ importers:
         version: 7.0.2
 
 packages:
-
-  '@effect/language-service@0.87.5':
-    resolution: {integrity: sha512-np/zJgk71/PyHxtoqyUKLYcpQhoRBI+L6+1Z0ILk35JSQ/lvXzwlwOwddYZLDkeC4bdF2ukKekqKlla/F88R5w==}
-    hasBin: true
 
   '@effect/tsgo-darwin-arm64@0.73.4':
     resolution: {integrity: sha512-ssm9LJHOn+m/Q74iCwBPOYEwRirZ+47+kEjdfOOLy8RIBt03zYBtHcrcDzQZMZSCehhmvIeHRrWCIUiMkjsCzw==}
@@ -991,6 +988,9 @@ packages:
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
 
+  effect@4.2.2:
+    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
+
   emoji-regex@8.0.0:
     resolution: {integrity: sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A==}
 
@@ -1084,8 +1084,6 @@ packages:
     engines: {node: '>=18'}
 
 snapshots:
-
-  '@effect/language-service@0.87.5': {}
 
   '@effect/tsgo-darwin-arm64@0.73.4':
     optional: true
@@ -1557,6 +1555,8 @@ snapshots:
       color-name: 1.1.4
 
   color-name@1.1.4: {}
+
+  effect@4.2.2: {}
 
   emoji-regex@8.0.0: {}
 
