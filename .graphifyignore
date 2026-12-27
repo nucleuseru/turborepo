@@ -1,0 +1,20 @@
+# Agent configuration, rules, and instruction files
+.agents/
+AGENT.md
+AGENTS.md
+AGENT*.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.kiro/
+.kilo/
+
+# Build and cache artifacts
+.turbo/
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+graphify-out/

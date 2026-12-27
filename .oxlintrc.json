@@ -12,8 +12,8 @@
     ".turbo/**",
     ".next/**",
     "node_modules/**",
-    ".agent/**",
-    ".agents/**"
+    ".agents/**",
+    "graphify-out/**"
   ],
   "rules": {
     "no-underscore-dangle": ["warn", { "allow": ["_tag"] }],

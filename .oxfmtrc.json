@@ -11,8 +11,8 @@
     ".turbo/**",
     ".next/**",
     "node_modules/**",
-    ".agent/**",
     ".agents/**",
+    "graphify-out/**",
     "pnpm-lock.yaml",
     "**/*.hbs"
   ]
