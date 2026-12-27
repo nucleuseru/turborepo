@@ -1,154 +1,70 @@
-A modern monorepo powered by [Turborepo](https://turbo.build/repo), [pnpm](https://pnpm.io/), and [TypeScript](https://www.typescriptlang.org/).
+A modern monorepo powered by [Turborepo](https://turborepo.dev/), [pnpm](https://pnpm.io/), and [TypeScript](https://www.typescriptlang.org/).
 
 ## Overview
 
-This is a production-ready monorepo with pre-configured tooling for building full-stack applications. It includes shared ESLint configurations for various frameworks and environments, enabling consistent code quality across all packages.
+This is a monorepo template configured with fast Rust/native tooling (`oxfmt` and `oxlint`), TypeScript 7 with `@effect/tsgo` and `@effect/language-service`, and Turborepo task orchestration and generators.
 
 ## Project Structure
 
 ```
 turborepo/
-├── packages/          # Shared packages and configurations
-│   └── eslint-config/ # ESLint configurations for different frameworks
-└── apps/             # Application packages (to be added)
+├── apps/                  # Application packages
+├── packages/              # Shared TypeScript packages (@repo/*)
+├── turbo/generators/      # Custom @turbo/gen package generator
+├── .oxfmtrc.json          # oxfmt formatter configuration
+├── .oxlintrc.json         # oxlint linter configuration
+├── tsconfig.base.json     # Shared base TypeScript configuration
+└── turbo.json             # Turborepo task pipeline
 ```
 
 ## Tech Stack
 
-- **Build System**: [Turborepo](https://turbo.build/repo) v2.10.5 - High-performance build system for JavaScript/TypeScript monorepos
-- **Package Manager**: [pnpm](https://pnpm.io/) v10.26.2 - Fast, disk space efficient package manager
-- **Language**: [TypeScript](https://www.typescriptlang.org/) v6.0.3 - Typed JavaScript
+- **Build System**: [Turborepo](https://turborepo.dev/) v2.11.13
+- **Package Manager**: [pnpm](https://pnpm.io/) v12.21.0
+- **Language**: [TypeScript](https://www.typescriptlang.org/) v7.0.2 with `@effect/tsgo` & `@effect/language-service`
 - **Code Quality**:
-  - ESLint v10.7.0 - Linting with flat config support
-  - Prettier v3.9.6 - Code formatting with import organization and Tailwind CSS support
+  - `oxlint` v1.94.0 (`typescript`, `unicorn`, `oxc` plugins)
+  - `oxfmt` v0.79.0 (import sorting & Tailwind CSS class sorting)
 
 ## Prerequisites
 
 - Node.js >= 24
-- pnpm 10.26.2 (automatically enforced via `packageManager` field)
+- pnpm 12.21.0 (enforced via `packageManager` field)
 
 ## Getting Started
 
-### Use as Template
-
-To create a new project based on this template:
-
 ```bash
-pnpm dlx create-turbo@latest --example https://github.com/nucleuseru/turborepo
-```
-
-### Installation
-
-```bash
-# Install dependencies
+# Install dependencies (also runs effect-tsgo patch --typescript --oxlint)
 pnpm install
 ```
 
 ### Available Scripts
 
 ```bash
-# Development
 pnpm dev              # Run all apps in development mode
-
-# Building
 pnpm build            # Build all packages and apps
-
-# Code Quality
-pnpm lint             # Lint all packages
-pnpm check-types      # Type-check all TypeScript code
-pnpm format           # Format code with Prettier
-
-# Maintenance
-pnpm clean            # Remove node_modules and build artifacts
+pnpm test             # Run tests across workspaces
+pnpm lint             # Lint with oxlint
+pnpm format           # Format files with oxfmt --write
+pnpm format:check     # Check formatting without writing
+pnpm typecheck        # Type-check all packages and apps
+pnpm gen              # Run Turborepo generator interactively
+pnpm clean            # Remove node_modules and run clean tasks
 ```
 
-## Turborepo Configuration
+### Adding a New Package
 
-The monorepo is configured with the following task pipeline (`turbo.json`):
+```bash
+pnpm gen
+# or pass the name directly:
+pnpm turbo gen package --args <name>
+```
 
-### Build Task
+Scaffolds a new `@repo/<name>` TypeScript package under `packages/` extending `../../tsconfig.base.json`, validates kebab-case naming and duplicates, and runs `pnpm install --offline` to link the workspace.
 
-- **Depends on**: Builds of workspace dependencies (`^build`)
-- **Inputs**: Default Turbo inputs + `.env*` files
-- **Outputs**: `.next/**`, `dist/**`, `.expo/**` (cache excluded for `.next/cache`)
+## Tooling Configuration
 
-### Development Task
-
-- **Caching**: Disabled (always runs fresh)
-- **Persistent**: Keeps running in watch mode
-
-### Lint & Type Check Tasks
-
-- **Depends on**: Respective tasks in workspace dependencies
-- **Caching**: Enabled for faster subsequent runs
-
-### Clean Task
-
-- **Caching**: Disabled (always executes)
-
-## TypeScript Configuration
-
-The base TypeScript configuration (`tsconfig.base.json`) includes:
-
-- **Target**: ESNext with modern module resolution
-- **Strict Mode**: Enabled for maximum type safety
-- **Module Resolution**: Bundler-compatible
-- **Compiler Options**:
-  - JSON module support
-  - Isolated modules for better build performance
-  - No emit (handled by build tools)
-  - Incremental compilation
-
-## Prettier Configuration
-
-Code formatting is handled by Prettier with the following plugins:
-
-- **prettier-plugin-organize-imports**: Automatically organizes imports
-- **prettier-plugin-tailwindcss**: Sorts Tailwind CSS classes
-
-## Workspace Structure
-
-The monorepo uses pnpm workspaces with the following structure:
-
-- `apps/*` - Application packages
-- `packages/*` - Shared libraries and configurations
-
-## Packages
-
-### [@repo/eslint-config](./packages/eslint-config)
-
-Comprehensive ESLint configurations for multiple frameworks and environments:
-
-- Base configuration with TypeScript support
-- Next.js
-- Expo/React Native
-- NestJS
-- Convex
-- React (internal/library development)
-
-See the [eslint-config README](./packages/eslint-config/README.md) for detailed usage.
-
-## Development Workflow
-
-1. **Add a new app**: Create a new directory in `apps/` with its own `package.json`
-2. **Add a new package**: Create a new directory in `packages/` with its own `package.json`
-3. **Install dependencies**: Run `pnpm install` at the root
-4. **Development**: Use `pnpm dev` to start all apps in watch mode
-5. **Build**: Use `pnpm build` to build all packages and apps
-
-## Features
-
-✅ **Fast builds** with Turborepo's caching and parallel execution  
-✅ **Shared configurations** for ESLint across different frameworks  
-✅ **Type-safe** with strict TypeScript configuration  
-✅ **Modern tooling** with flat ESLint configs and latest standards  
-✅ **Consistent formatting** with Prettier and auto-import organization  
-✅ **Workspace protocol** for efficient local package linking
-
-## Environment Variables
-
-Global environment variables can be configured in `turbo.json` under `globalEnv`. Currently configured:
-
-- `NODE_ENV` - Automatically available to all tasks
-
-Built with ❤️ using Turborepo
+- **`tsconfig.base.json`**: Strict TypeScript 7 base config (`ES2022` target, `ESNext` module, `bundler` resolution, `verbatimModuleSyntax`, `noUncheckedIndexedAccess`, `@effect/language-service` plugin).
+- **`.oxlintrc.json`**: Uses `@effect/tsgo/oxlint-schema.json` with `typescript`, `unicorn`, and `oxc` plugins (`correctness: "error"`, `suspicious: "warn"`).
+- **`.oxfmtrc.json`**: Enables `sortImports` and `sortTailwindcss` (`cn`, `cva`).
+- **`turbo.json`**: Orchestrates `build`, `typecheck`, `test`, `clean`, and `dev` tasks.

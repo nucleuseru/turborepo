@@ -2,25 +2,31 @@
   "version": "0.0.0",
   "private": true,
   "license": "UNLICENSED",
-  "packageManager": "pnpm@11.8.0",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "check-types": "turbo run check-types",
+    "gen": "turbo gen",
+    "lint": "oxlint",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
     "clean": "rm -fr node_modules && turbo run clean",
-    "format": "prettier --write \"{apps,packages}/**/*.{ts,tsx,md}\""
+    "prepare": "effect-tsgo patch --typescript --oxlint"
   },
   "devDependencies": {
-    "@turbo/gen": "^2.10.5",
-    "eslint": "^10.7.0",
-    "prettier": "^3.9.6",
-    "prettier-plugin-organize-imports": "^4.3.0",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "turbo": "^2.10.5",
-    "typescript": "^6.0.3"
+    "@effect/language-service": "^0.87.5",
+    "@effect/tsgo": "0.73.4",
+    "@turbo/gen": "^2.11.13",
+    "@types/node": "^26.6.6",
+    "oxfmt": "^0.79.0",
+    "oxlint": "1.94.0",
+    "oxlint-tsgolint": "7.0.2008",
+    "turbo": "^2.11.13",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }
