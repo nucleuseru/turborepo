@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "sortImports": true,
+  "sortTailwindcss": {
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "**/dist/**",
+    "build/**",
+    ".turbo/**",
+    ".next/**",
+    "node_modules/**",
+    ".agent/**",
+    ".agents/**",
+    "pnpm-lock.yaml",
+    "**/*.hbs"
+  ]
+}

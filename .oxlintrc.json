@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
+  "plugins": ["typescript", "unicorn", "oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "**/dist/**",
+    "build/**",
+    ".turbo/**",
+    ".next/**",
+    "node_modules/**",
+    ".agent/**",
+    ".agents/**"
+  ],
+  "rules": {
+    "no-underscore-dangle": ["warn", { "allow": ["_tag"] }],
+    "unicorn/no-array-sort": "off"
+  },
+  "env": {
+    "builtin": true
+  }
+}

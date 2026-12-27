@@ -1,10 +1,8 @@
 {
   "remote.autoForwardPorts": false,
-  "prettier.prettierPath": "node_modules/prettier",
   "js/ts.tsdk.path": "node_modules/typescript/lib",
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "eslint.workingDirectories": [{ "mode": "auto" }],
-  "tailwindCSS.classFunctions": ["clsx", "cva", "tw", "twMerge"],
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "tailwindCSS.classFunctions": ["clsx", "cva", "cn", "tw", "twMerge"],
   "tailwindCSS.classAttributes": [
     "class",
     "className",
