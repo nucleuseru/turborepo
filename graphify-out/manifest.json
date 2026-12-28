@@ -24,9 +24,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798422370.824679,
-    "seen": 1798422506.7023714,
-    "ast_hash": "b0b3d55ef817a11baf211cae70b50ef8",
+    "mtime": 1798423140.3230758,
+    "seen": 1798423917.0308185,
+    "ast_hash": "57e642df7e5ee0c5486ea011a0b36263",
     "semantic_hash": ""
   },
   ".oxfmtrc.json": {
@@ -54,9 +54,9 @@
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1798380738.6568239,
-    "seen": 1798380778.2035449,
-    "ast_hash": "b074134b14f9744213b1562fd4ccbe9e",
+    "mtime": 1798423708.493828,
+    "seen": 1798423917.0308065,
+    "ast_hash": "8f6d56e5fa621189d21e935095d5abfc",
     "semantic_hash": ""
   },
   "apps/api/package.json": {
@@ -507,6 +507,12 @@
     "mtime": 1798422237.813261,
     "seen": 1798422506.7023692,
     "ast_hash": "3bdadabd3a98244b275f54612853fe2d",
+    "semantic_hash": ""
+  },
+  "SETUP.md": {
+    "mtime": 1798423145.6580925,
+    "seen": 1798423917.0308213,
+    "ast_hash": "b77f26a20191b83083bbcbcadfbe80a7",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {
