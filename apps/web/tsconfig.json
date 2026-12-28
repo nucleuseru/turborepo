@@ -12,5 +12,13 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["next-env.d.ts", "vitest.setup.ts", "src", "test", ".next/types/**/*.ts"]
+  "include": [
+    "next-env.d.ts",
+    "vitest.setup.ts",
+    "playwright.config.ts",
+    "src",
+    "test",
+    "e2e",
+    ".next/types/**/*.ts"
+  ]
 }

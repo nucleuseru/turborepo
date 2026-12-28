@@ -42,6 +42,13 @@
       "source": "convex/agent-skills",
       "sourceType": "github"
     },
+    "convex-expert": {
+      "commit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
+      "computedHash": "974636d389e122fabe39831ecdcc0d3f13e67cc22564146e36f7c99be6f71129",
+      "skillPath": "skills/convex-expert/SKILL.md",
+      "source": "convex/agent-skills",
+      "sourceType": "github"
+    },
     "convex-reviewer": {
       "commit": "d06f2e4ec07e4db6369b23977b979fcbc16eba62",
       "computedHash": "87bb20b72bc424876773f06fa11fd5f147396b472a7e49924deb003a15ede369",
@@ -63,17 +70,17 @@
       "source": "better-auth/skills",
       "sourceType": "github"
     },
-    "effect-ts": {
-      "commit": "155c50c911f9c99c294ef8a4461981c5bbe6453e",
-      "computedHash": "0e5d926566561f7fe206f5f60c1c53e21d1519fd6de8408a7e3c9934d55ad04f",
-      "skillPath": "skills/effect-ts/SKILL.md",
-      "source": "Effect-TS/skills",
+    "expo-animation": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "b16ce0b66ffeb70479baa0095e06495a352debe12894b81ab98dbd40d93d43cd",
+      "skillPath": "plugins/expo/skills/expo-animation/SKILL.md",
+      "source": "expo/skills",
       "sourceType": "github"
     },
-    "expo-data-fetching": {
+    "expo-design-system": {
       "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
-      "computedHash": "bda9f3549d963b6c518f1c34646b55cc1ec751ed69c128356b7ecb2f371d6c94",
-      "skillPath": "plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "computedHash": "254dcadd51eadecb0582b8b2ae5083cf958f55fad13bc5d97ebac1f511f770c5",
+      "skillPath": "plugins/expo/skills/expo-design-system/SKILL.md",
       "source": "expo/skills",
       "sourceType": "github"
     },
@@ -91,13 +98,6 @@
       "source": "expo/skills",
       "sourceType": "github"
     },
-    "expo-project-structure": {
-      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
-      "computedHash": "04c927facb55e9983bb26451f4fa6acbde2b97650c6566942c223be4766a308d",
-      "skillPath": "plugins/expo/skills/expo-project-structure/SKILL.md",
-      "source": "expo/skills",
-      "sourceType": "github"
-    },
     "expo-router": {
       "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
       "computedHash": "ee023d92fdf52f8ddf50c267b72e453e592249110e9ad262ed186248bc296199",
@@ -105,10 +105,10 @@
       "source": "expo/skills",
       "sourceType": "github"
     },
-    "expo-upgrade": {
+    "expo-ui": {
       "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
-      "computedHash": "0fbe476e00eec104a22b593f6da3fd1c7b2f30ee3e110a29631d02503c955b20",
-      "skillPath": "plugins/expo/skills/expo-upgrade/SKILL.md",
+      "computedHash": "7314eef4d38959d0223f70ed05df364ef67b976dc181fa223cc482af338bc3d2",
+      "skillPath": "plugins/expo/skills/expo-ui/SKILL.md",
       "source": "expo/skills",
       "sourceType": "github"
     },

@@ -4,17 +4,18 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
-    "effect": "^4.2.2"
+    "effect": "catalog:"
   },
   "devDependencies": {
-    "@effect/vitest": "^4.2.2",
-    "vitest": "^5.1.2"
+    "@effect/vitest": "catalog:",
+    "vitest": "catalog:"
   }
 }

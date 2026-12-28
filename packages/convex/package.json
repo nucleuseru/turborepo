@@ -10,12 +10,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "convex": "^1.52.0"
+    "convex": "catalog:"
   },
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",
     "convex-test": "^0.0.76",
     "vite": "^8.4.6",
-    "vitest": "^5.1.2"
+    "vitest": "catalog:"
   }
 }

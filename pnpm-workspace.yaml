@@ -1,6 +1,16 @@
 packages:
   - "apps/*"
   - "packages/*"
+
+catalog:
+  "@effect/vitest": ^4.2.2
+  "@types/react": ^19.3.4
+  convex: ^1.52.0
+  effect: ^4.2.2
+  react: ^19.3.1
+  tailwindcss: ^4.3.5
+  vitest: ^5.1.2
+
 nodeLinker: hoisted
 allowBuilds:
   "@parcel/watcher": true

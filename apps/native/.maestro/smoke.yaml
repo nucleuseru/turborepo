@@ -1,0 +1,5 @@
+appId: com.turborepo.native
+---
+- launchApp
+- assertVisible: "Turborepo Native"
+- assertVisible: "Ship mobile app"

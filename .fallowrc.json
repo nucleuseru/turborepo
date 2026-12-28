@@ -9,6 +9,8 @@
     "metro.config.{js,cjs,mjs}",
     "jest.config.{js,cjs,mjs}",
     "next.config.{ts,js,mjs}",
+    "playwright.config.{ts,js,mjs}",
+    "e2e/**/*.spec.{ts,tsx}",
     "vitest.config.{ts,js,mjs}",
     "vitest.setup.{ts,js,mjs}"
   ],
@@ -18,10 +20,14 @@
     ".turbo/**",
     "**/.next/**",
     "**/.expo/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
     "packages/convex/src/_generated/**"
   ],
   // Configured shadcn/ui icon library (apps/web/components.json) and Turbopack CSS loader (apps/web/next.config.ts)
   "ignoreDependencies": ["@phosphor-icons/react", "@tailwindcss/turbopack"],
+  // Globally installed CLIs invoked via package.json scripts
+  "ignoreBinaries": ["fallow", "maestro"],
   "workspaces": {
     "patterns": ["apps/*", "packages/*"]
   },

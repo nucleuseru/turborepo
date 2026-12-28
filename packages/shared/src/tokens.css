@@ -1,0 +1,8 @@
+@theme {
+  --color-brand: #38bdf8;
+  --color-brand-foreground: #020617;
+  --color-surface: #020617;
+  --color-surface-elevated: #0f172a;
+  --color-surface-muted: #94a3b8;
+  --radius-card: 0.75rem;
+}

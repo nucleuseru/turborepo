@@ -1,0 +1,35 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 10
+    groups:
+      effect:
+        patterns:
+          - "effect"
+          - "@effect/*"
+      oxc:
+        patterns:
+          - "oxlint*"
+          - "oxfmt*"
+      expo:
+        patterns:
+          - "expo*"
+          - "@expo/*"
+          - "react-native*"
+          - "jest-expo"
+      testing:
+        patterns:
+          - "vitest*"
+          - "@testing-library/*"
+          - "@playwright/*"
+          - "jest*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"

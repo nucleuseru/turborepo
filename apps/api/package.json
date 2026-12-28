@@ -13,11 +13,11 @@
   "dependencies": {
     "@effect/platform-node": "^4.2.2",
     "@repo/shared": "workspace:*",
-    "effect": "^4.2.2"
+    "effect": "catalog:"
   },
   "devDependencies": {
-    "@effect/vitest": "^4.2.2",
+    "@effect/vitest": "catalog:",
     "esbuild": "^0.25.0",
-    "vitest": "^5.1.2"
+    "vitest": "catalog:"
   }
 }

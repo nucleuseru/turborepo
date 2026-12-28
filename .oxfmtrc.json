@@ -26,6 +26,8 @@
     "**/.expo/**",
     "coverage/**",
     "**/coverage/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
     "packages/convex/src/_generated/**",
     "**/next-env.d.ts",
     "**/uniwind-types.d.ts",

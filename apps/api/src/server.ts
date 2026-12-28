@@ -1,16 +1,17 @@
 import { createServer } from "node:http";
 
 import { NodeHttpServer, NodeRuntime } from "@effect/platform-node";
-import { Config, Effect, Layer } from "effect";
+import { Effect, Layer } from "effect";
 import { HttpRouter } from "effect/http";
 
 import { AllRoutes } from "./app.ts";
+import { ServerConfig } from "./env.ts";
 
 const ServerLive = Layer.unwrap(
   Effect.gen(function* () {
-    const port = yield* Config.Number("PORT").pipe(Config.withDefault(3001));
+    const { port, host } = yield* ServerConfig;
     return HttpRouter.serve(AllRoutes).pipe(
-      Layer.provide(NodeHttpServer.layer(createServer, { port })),
+      Layer.provide(NodeHttpServer.layer(createServer, { port, host })),
     );
   }),
 );

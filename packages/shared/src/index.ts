@@ -1,4 +1,6 @@
 export { Api, SystemApi, TasksApiGroup } from "./api.ts";
+export { createApiRunner, makeApiClient, runApiCall, type RepoApiClient } from "./client.ts";
+export { ClientEnv, parseClientEnv, type RawClientEnv } from "./env.ts";
 export {
   CreateTaskInput,
   summarizeTasks,
