@@ -6,7 +6,7 @@ export type TaskId = typeof TaskId.Type;
 export const TaskStatus = Schema.Literals(["todo", "in_progress", "done"]);
 export type TaskStatus = typeof TaskStatus.Type;
 
-export class Task extends Schema.Class<Task>("shared/Task")({
+export class Task extends Schema.Class<Task, { readonly brand: unique symbol }>("shared/Task")({
   id: TaskId,
   title: Schema.NonEmptyString,
   status: TaskStatus,
@@ -24,11 +24,10 @@ export const UpdateTaskInput = Schema.Struct({
 });
 export type UpdateTaskInput = typeof UpdateTaskInput.Type;
 
-export class TaskNotFound extends Schema.TaggedError<TaskNotFound>()(
-  "TaskNotFound",
-  { id: TaskId },
-  { httpApiStatus: 404 },
-) {}
+export class TaskNotFound extends Schema.TaggedError<
+  TaskNotFound,
+  { readonly brand: unique symbol }
+>()("TaskNotFound", { id: TaskId }, { httpApiStatus: 404 }) {}
 
 export const TASK_STATUS_LABELS: Record<TaskStatus, string> = {
   todo: "To do",

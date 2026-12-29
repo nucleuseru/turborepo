@@ -1,24 +1,24 @@
-# Graph Report - turborepo  (2026-12-28)
+# Graph Report - turborepo  (2026-12-29)
 
 ## Corpus Check
-- 86 files · ~14,949 words
+- 87 files · ~15,150 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: (none) 7, .hbs 5, .example 4)
 
 ## Summary
-- 603 nodes · 800 edges · 49 communities (39 shown, 10 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.95)
+- 631 nodes · 856 edges · 50 communities (38 shown, 12 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2e115e43`
+- Built from commit: `b0212c91`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Package Manifest & Dependencies
 - Turbo Task Pipeline
-- Turbo Package Generator
+- helpers.ts
 - compilerOptions
 - dependencies
 - steps
@@ -48,7 +48,7 @@
 - task-card.tsx
 - updates
 - tasks.ts
-- @testing-library/jest-dom
+- turbo.json
 - tsconfig.base.json
 - api/tsconfig.json
 - convex/tsconfig.json
@@ -56,20 +56,21 @@
 - @playwright/test
 - pull_request_template.md
 - Post-Template Setup Guide
-- react@catalog:
-- settings
+- expo-symbols@~58.0.5
+- @expo/ui@~58.2.1
+- tailwindcss@catalog:
 
 ## God Nodes (most connected - your core abstractions)
-1. `scripts` - 16 edges
-2. `compilerOptions` - 13 edges
-3. `expo` - 10 edges
-4. `compilerOptions` - 9 edges
-5. `generator()` - 9 edges
-6. `scripts` - 8 edges
-7. `catalog` - 8 edges
-8. `tasks` - 8 edges
-9. `with` - 7 edges
-10. `scripts` - 7 edges
+1. `compilerOptions` - 20 edges
+2. `scripts` - 16 edges
+3. `rules` - 10 edges
+4. `expo` - 10 edges
+5. `compilerOptions` - 9 edges
+6. `buildPackageActions()` - 8 edges
+7. `validatePackageName()` - 8 edges
+8. `Task` - 8 edges
+9. `tasks` - 8 edges
+10. `scripts` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `If using Convex (`packages/convex`)` --references--> `createNativeConvexClient()`  [INFERRED]
@@ -78,10 +79,10 @@
   SETUP.md → apps/web/src/lib/convex.ts
 - `TaskCardProps` --references--> `TaskStatus`  [EXTRACTED]
   apps/native/src/components/task-card.tsx → packages/shared/src/task.ts
-- `TaskSummaryProps` --references--> `TaskStatus`  [EXTRACTED]
-  apps/web/src/components/task-summary.tsx → packages/shared/src/task.ts
-- `getNativeEnv()` --calls--> `parseClientEnv()`  [EXTRACTED]
-  apps/native/src/lib/env.ts → packages/shared/src/env.ts
+- `TasksState` --references--> `Task`  [EXTRACTED]
+  apps/api/src/services/tasks-store.ts → packages/shared/src/task.ts
+- `addTask()` --calls--> `Task`  [EXTRACTED]
+  apps/api/src/services/tasks-store.ts → packages/shared/src/task.ts
 
 ## Import Cycles
 - None detected.
@@ -89,47 +90,47 @@
 ## Hyperedges (group relationships)
 - **Root Monorepo Tooling Configuration** — tsconfig_base, oxlintrc, oxfmtrc, turbo [EXTRACTED 1.00]
 
-## Communities (49 total, 10 thin omitted)
+## Communities (50 total, 12 thin omitted)
 
 ### Community 0 - "Package Manifest & Dependencies"
 Cohesion: 0.06
-Nodes (41): devDependencies, effect@catalog:, @effect/tsgo@0.73.4, oxfmt@^0.79.0, oxlint@1.94.0, oxlint-tsgolint@7.0.2008, turbo@^2.11.13, @turbo/gen@^2.11.13 (+33 more)
+Nodes (40): devDependencies, effect@catalog:, @effect/tsgo@0.73.4, oxfmt@^0.79.0, oxlint@1.94.0, oxlint-tsgolint@7.0.2008, turbo@^2.11.13, @turbo/gen@^2.11.13 (+32 more)
 
 ### Community 1 - "Turbo Task Pipeline"
-Cohesion: 0.08
-Nodes (24): Turborepo, dependsOn, env, inputs, outputs, cache, cache, cache (+16 more)
+Cohesion: 0.10
+Nodes (20): dependsOn, env, inputs, outputs, cache, cache, cache, persistent (+12 more)
 
-### Community 2 - "Turbo Package Generator"
-Cohesion: 0.19
-Nodes (18): assertValid(), findExistingTsPackageByName(), generator(), getRepoRoot(), getTsPackageShortName(), isRecord(), normalizeTsInput(), pruneUnusedBackends() (+10 more)
+### Community 2 - "helpers.ts"
+Cohesion: 0.15
+Nodes (28): @turbo/gen, buildInitActions(), buildPackageActions(), generator(), registerInitGenerator(), registerPackageGenerator(), REMOVE_API_BACKENDS, REMOVE_CONVEX_BACKENDS (+20 more)
 
 ### Community 3 - "compilerOptions"
-Cohesion: 0.15
-Nodes (13): compilerOptions, esModuleInterop, forceConsistentCasingInFileNames, isolatedModules, module, moduleResolution, noUncheckedIndexedAccess, plugins (+5 more)
+Cohesion: 0.10
+Nodes (20): compilerOptions, esModuleInterop, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, isolatedModules, module, moduleResolution, noFallthroughCasesInSwitch (+12 more)
 
 ### Community 4 - "dependencies"
-Cohesion: 0.10
-Nodes (20): dependencies, convex@catalog:, expo-constants@~58.0.16, expo-linking@~58.0.18, expo-symbols@~58.0.5, expo-system-ui@~58.0.7, @expo/ui@~58.2.1, react-native@0.88.2 (+12 more)
+Cohesion: 0.11
+Nodes (18): dependencies, convex@catalog:, expo-constants@~58.0.16, expo-linking@~58.0.18, expo-system-ui@~58.0.7, react@catalog:, react-native@0.88.2, react-native-safe-area-context@~5.11.1 (+10 more)
 
 ### Community 5 - "steps"
 Cohesion: 0.08
 Nodes (23): concurrency, cancel-in-progress, group, jobs, verify, name, on, pull_request (+15 more)
 
 ### Community 6 - "web/package.json"
-Cohesion: 0.11
-Nodes (23): devDependencies, babel-plugin-react-compiler@^1.0.0, jsdom@^31.3.0, tailwindcss@catalog:, @tailwindcss/turbopack@^4.3.5, @testing-library/react@^16.3.3, @types/react@catalog:, @types/react-dom@^19.3.0 (+15 more)
+Cohesion: 0.10
+Nodes (25): devDependencies, babel-plugin-react-compiler@^1.0.0, jsdom@^31.3.0, tailwindcss@catalog:, @tailwindcss/turbopack@^4.3.5, @testing-library/jest-dom@^8.0.0, @testing-library/react@^16.3.3, @types/react@catalog: (+17 more)
 
 ### Community 7 - ".oxlintrc.json"
-Cohesion: 0.13
-Nodes (14): categories, correctness, suspicious, env, builtin, extends, ignorePatterns, overrides (+6 more)
+Cohesion: 0.08
+Nodes (25): categories, correctness, perf, suspicious, env, builtin, extends, ignorePatterns (+17 more)
 
 ### Community 8 - "catalog"
 Cohesion: 0.13
 Nodes (14): allowBuilds, esbuild, @parcel/watcher, @swc/core, catalog, convex, effect, @effect/vitest (+6 more)
 
 ### Community 9 - "index.ts"
-Cohesion: 0.11
-Nodes (29): AllRoutes, ApiHandlersLayer, ApiRoutes, DocsRoute, ServerConfig, SystemApiHandlers, TasksApiHandlers, ServerLive (+21 more)
+Cohesion: 0.10
+Nodes (32): AllRoutes, ApiHandlersLayer, ApiRoutes, DocsRoute, ServerConfig, SystemApiHandlers, TasksApiHandlers, ServerLive (+24 more)
 
 ### Community 10 - "api/package.json"
 Cohesion: 0.10
@@ -211,9 +212,13 @@ Nodes (17): patterns, patterns, effect, expo, oxc, testing, patterns, day (+9 mo
 Cohesion: 0.10
 Nodes (6): taskStatusValidator, create, list, taskDocValidator, updateStatus, modules
 
+### Community 35 - "turbo.json"
+Cohesion: 0.40
+Nodes (4): Turborepo, globalEnv, $schema, ui
+
 ### Community 40 - "tsconfig.base.json"
 Cohesion: 0.27
-Nodes (9): @effect/language-service, @effect/tsgo, Node.js, oxlint, pnpm, Turborepo Package Generator, Turborepo Monorepo Template, TypeScript 7 (+1 more)
+Nodes (8): @effect/language-service, Node.js, oxlint, pnpm, Turborepo Package Generator, Turborepo Monorepo Template, TypeScript 7, $schema
 
 ### Community 41 - "api/tsconfig.json"
 Cohesion: 0.33
@@ -236,36 +241,28 @@ Cohesion: 0.50
 Nodes (3): Changes, Summary, Verification
 
 ### Community 46 - "Post-Template Setup Guide"
-Cohesion: 0.18
+Cohesion: 0.20
 Nodes (10): 1. Install & Bootstrap Project Identifiers, 2. Configure Native App Identifiers & EAS (`apps/native`), 3. Environment Variables, 5. Branding & Design Tokens, 6. E2E Testing Setup, 7. GitHub & CI/CD, 8. Remove Template Scaffolding & Verify, Native (Maestro) (+2 more)
-
-### Community 47 - "react@catalog:"
-Cohesion: 0.33
-Nodes (4): react@catalog:, react-native-screens@~4.31.0, react, react-native-screens
-
-### Community 48 - "settings"
-Cohesion: 0.67
-Nodes (3): rootDir, settings, next
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `Node.js`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 273 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 288 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react-native` connect `task-card.tsx` to `dependencies`, `native/package.json`?**
-  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+- **Why does `Post-Template Setup Guide` connect `Post-Template Setup Guide` to `tasks.ts`, `tsconfig.base.json`?**
+  _High betweenness centrality (0.256) - this node is a cross-community bridge._
 - **What connects `Node.js` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Package Manifest & Dependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.05807200929152149 - nodes in this community are weakly interconnected._
-- **Why does `@turbo/gen` connect `Package Manifest & Dependencies` to `Turbo Package Generator`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+  _Cohesion score 0.05853658536585366 - nodes in this community are weakly interconnected._
+- **Why does `4. Backend & Auth Wiring` connect `tasks.ts` to `Post-Template Setup Guide`?**
+  _High betweenness centrality (0.254) - this node is a cross-community bridge._
 - **Should `Turbo Task Pipeline` be split into smaller, more focused modules?**
-  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
-- **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.1 - nodes in this community are weakly interconnected._
-- **Should `steps` be split into smaller, more focused modules?**
-  _Cohesion score 0.08333333333333333 - nodes in this community are weakly interconnected._
+- **Should `helpers.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.14919354838709678 - nodes in this community are weakly interconnected._
+- **Should `compilerOptions` be split into smaller, more focused modules?**
+  _Cohesion score 0.1 - nodes in this community are weakly interconnected._

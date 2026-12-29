@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1798422337.123573,
-    "seen": 1798422506.7023163,
-    "ast_hash": "84c25b2c4bd7a36720adc867c5f33d03",
+    "mtime": 1798510502.0624273,
+    "seen": 1798510576.1726792,
+    "ast_hash": "1e295679b7cdc757029a2a05e0bc9a47",
     "semantic_hash": ""
   },
   "pnpm-workspace.yaml": {
@@ -18,9 +18,9 @@
     "semantic_hash": ""
   },
   "turbo/generators/config.ts": {
-    "mtime": 1798422462.0879617,
-    "seen": 1798422506.7023673,
-    "ast_hash": "76ee76bb0e6d7cd331822df54ed2ddf3",
+    "mtime": 1798510917.5186265,
+    "seen": 1798510930.3154404,
+    "ast_hash": "824cc865cc70629f597f0297d831e1ac",
     "semantic_hash": ""
   },
   "README.md": {
@@ -36,21 +36,21 @@
     "semantic_hash": ""
   },
   ".oxlintrc.json": {
-    "mtime": 1798422351.788619,
-    "seen": 1798422506.7022126,
-    "ast_hash": "425049fac927a9daf6d8a6d14185f38a",
+    "mtime": 1798510906.0715933,
+    "seen": 1798510930.315278,
+    "ast_hash": "cbebfb7887818c03566c5a328070cb1c",
     "semantic_hash": ""
   },
   "tsconfig.base.json": {
-    "mtime": 1798375629.4596744,
-    "seen": 1798375740.132547,
-    "ast_hash": "ade5bdfd51522c93c23d13a26d878e31",
-    "semantic_hash": "ade5bdfd51522c93c23d13a26d878e31"
+    "mtime": 1798510525.3314939,
+    "seen": 1798510576.1727257,
+    "ast_hash": "f678852f944a0d730a56ecba96e72794",
+    "semantic_hash": ""
   },
   ".fallowrc.json": {
-    "mtime": 1798422455.892943,
-    "seen": 1798422506.7021759,
-    "ast_hash": "0d760d75c9fe1f63f88bc506e66373e4",
+    "mtime": 1798510870.9814987,
+    "seen": 1798510930.3152435,
+    "ast_hash": "4a6b4b09037bb337a847a52ad32f7e2b",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "apps/api/src/services/tasks-store.ts": {
-    "mtime": 1798378832.4213884,
-    "seen": 1798378969.2190254,
-    "ast_hash": "7c50589bc166a4862ee858032e12b7a9",
+    "mtime": 1798510899.9415758,
+    "seen": 1798510930.3152971,
+    "ast_hash": "5fe5c52f92893a62a9320659974a7e39",
     "semantic_hash": ""
   },
   "apps/api/test/api.test.ts": {
@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "packages/shared/src/task.ts": {
-    "mtime": 1798378804.1843112,
-    "seen": 1798378969.2191005,
-    "ast_hash": "5b6080da4043c663a9afeccd82c2ac61",
+    "mtime": 1798510545.5875509,
+    "seen": 1798510576.1727087,
+    "ast_hash": "e88d781080a7a2b863e8856feddb4a90",
     "semantic_hash": ""
   },
   "packages/shared/test/task.test.ts": {
@@ -318,9 +318,9 @@
     "semantic_hash": ""
   },
   "packages/convex/src/tasks.ts": {
-    "mtime": 1798378686.8969808,
-    "seen": 1798379315.6607099,
-    "ast_hash": "17287799c5c8c4e91059e199a198a1cd",
+    "mtime": 1798510525.372494,
+    "seen": 1798510576.1726897,
+    "ast_hash": "53151c13afde1c613c8010d0ffd696f6",
     "semantic_hash": ""
   },
   "packages/convex/src/test.setup.ts": {
@@ -450,9 +450,9 @@
     "semantic_hash": ""
   },
   "apps/web/playwright.config.ts": {
-    "mtime": 1798422336.747572,
-    "seen": 1798422506.7022853,
-    "ast_hash": "ab84028d27a9a329cc9b7018a68b0fca",
+    "mtime": 1798510528.5435028,
+    "seen": 1798510576.1726472,
+    "ast_hash": "660050fc450843dc00f141eebb6626ed",
     "semantic_hash": ""
   },
   "apps/web/src/lib/api-client.ts": {
@@ -513,6 +513,12 @@
     "mtime": 1798423145.6580925,
     "seen": 1798423917.0308213,
     "ast_hash": "b77f26a20191b83083bbcbcadfbe80a7",
+    "semantic_hash": ""
+  },
+  "turbo/generators/helpers.ts": {
+    "mtime": 1798510899.9485757,
+    "seen": 1798510930.315443,
+    "ast_hash": "e19c12d4616204da6df259b7cdde688d",
     "semantic_hash": ""
   },
   "pnpm-lock.yaml": {

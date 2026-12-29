@@ -44,7 +44,7 @@ export const create = mutation({
     return await ctx.db.insert("tasks", {
       title,
       status: "todo",
-      ownerId: identity?.subject,
+      ...(identity?.subject !== undefined ? { ownerId: identity.subject } : {}),
       createdAt: Date.now(),
     });
   },

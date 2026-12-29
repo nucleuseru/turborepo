@@ -1,10 +1,11 @@
 {
   "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
-  "extends": ["./node_modules/@effect/tsgo/oxlint-presets/recommended.json"],
+  "extends": ["./node_modules/@effect/tsgo/oxlint-presets/strict.json"],
   "plugins": ["typescript", "unicorn", "oxc", "effecttsgo"],
   "categories": {
     "correctness": "error",
-    "suspicious": "warn"
+    "suspicious": "error",
+    "perf": "error"
   },
   "ignorePatterns": [
     "dist/**",
@@ -40,6 +41,14 @@
       "rules": {
         "react/react-in-jsx-scope": "off"
       }
+    },
+    {
+      "files": ["**/*.{test,spec}.{ts,tsx}", "**/e2e/**/*.{ts,tsx}"],
+      "rules": {
+        "max-lines": "off",
+        "max-lines-per-function": "off",
+        "max-nested-callbacks": "off"
+      }
     }
   ],
   "settings": {
@@ -48,9 +57,18 @@
     }
   },
   "rules": {
-    "no-underscore-dangle": ["warn", { "allow": ["_tag"] }],
+    "no-underscore-dangle": ["error", { "allow": ["_tag"] }],
     "unicorn/no-array-sort": "off",
-    "effecttsgo/unstable-api-usage": "off"
+    "effecttsgo/unstable-api-usage": "off",
+    "max-lines": ["error", { "max": 300, "skipBlankLines": true, "skipComments": true }],
+    "max-lines-per-function": [
+      "error",
+      { "max": 60, "skipBlankLines": true, "skipComments": true }
+    ],
+    "max-depth": ["error", 3],
+    "max-params": ["error", 4],
+    "max-nested-callbacks": ["error", 3],
+    "complexity": ["error", 10]
   },
   "env": {
     "builtin": true

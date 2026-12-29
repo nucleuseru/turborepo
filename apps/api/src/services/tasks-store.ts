@@ -7,6 +7,59 @@ import {
 } from "@repo/shared";
 import { Context, DateTime, Effect, Layer, Ref } from "effect";
 
+interface TasksState {
+  readonly nextId: number;
+  readonly items: ReadonlyArray<Task>;
+}
+
+function addTask(state: TasksState, input: CreateTaskInput, createdAt: number): [Task, TasksState] {
+  const task = new Task({
+    id: TaskId.make(`task-${state.nextId}`),
+    title: input.title,
+    status: "todo",
+    createdAt,
+  });
+  return [task, { nextId: state.nextId + 1, items: [...state.items, task] }];
+}
+
+function updateTask(
+  state: TasksState,
+  id: TaskId,
+  input: UpdateTaskInput,
+): [Task | undefined, TasksState] {
+  const existing = state.items.find((task) => task.id === id);
+  if (!existing) {
+    return [undefined, state];
+  }
+  const nextTask = new Task({
+    id: existing.id,
+    title: input.title ?? existing.title,
+    status: input.status ?? existing.status,
+    createdAt: existing.createdAt,
+  });
+  return [
+    nextTask,
+    {
+      ...state,
+      items: state.items.map((task) => (task.id === id ? nextTask : task)),
+    },
+  ];
+}
+
+function removeTask(state: TasksState, id: TaskId): [boolean, TasksState] {
+  const exists = state.items.some((task) => task.id === id);
+  if (!exists) {
+    return [false, state];
+  }
+  return [
+    true,
+    {
+      ...state,
+      items: state.items.filter((task) => task.id !== id),
+    },
+  ];
+}
+
 export class TasksStore extends Context.Service<
   TasksStore,
   {
@@ -20,14 +73,7 @@ export class TasksStore extends Context.Service<
   static readonly layerMemory = Layer.effect(
     TasksStore,
     Effect.gen(function* () {
-      const stateRef = yield* Ref.make<{
-        nextId: number;
-        items: ReadonlyArray<Task>;
-      }>({
-        nextId: 1,
-        items: [],
-      });
-
+      const stateRef = yield* Ref.make<TasksState>({ nextId: 1, items: [] });
       const list = Ref.get(stateRef).pipe(Effect.map((state) => state.items));
 
       const getById = Effect.fn("TasksStore.getById")(function* (id: TaskId) {
@@ -41,43 +87,12 @@ export class TasksStore extends Context.Service<
 
       const create = Effect.fn("TasksStore.create")(function* (input: CreateTaskInput) {
         const now = yield* DateTime.now;
-        return yield* Ref.modify(stateRef, (state) => {
-          const task = new Task({
-            id: TaskId.make(`task-${state.nextId}`),
-            title: input.title,
-            status: "todo",
-            createdAt: DateTime.toEpochMillis(now),
-          });
-          return [
-            task,
-            {
-              nextId: state.nextId + 1,
-              items: [...state.items, task],
-            },
-          ];
-        });
+        const createdAt = DateTime.toEpochMillis(now);
+        return yield* Ref.modify(stateRef, (state) => addTask(state, input, createdAt));
       });
 
       const update = Effect.fn("TasksStore.update")(function* (id: TaskId, input: UpdateTaskInput) {
-        const updated = yield* Ref.modify(stateRef, (state) => {
-          const existing = state.items.find((task) => task.id === id);
-          if (!existing) {
-            return [undefined, state];
-          }
-          const nextTask = new Task({
-            id: existing.id,
-            title: input.title ?? existing.title,
-            status: input.status ?? existing.status,
-            createdAt: existing.createdAt,
-          });
-          return [
-            nextTask,
-            {
-              ...state,
-              items: state.items.map((task) => (task.id === id ? nextTask : task)),
-            },
-          ];
-        });
+        const updated = yield* Ref.modify(stateRef, (state) => updateTask(state, id, input));
         if (!updated) {
           return yield* new TaskNotFound({ id });
         }
@@ -85,19 +100,7 @@ export class TasksStore extends Context.Service<
       });
 
       const remove = Effect.fn("TasksStore.remove")(function* (id: TaskId) {
-        const deleted = yield* Ref.modify(stateRef, (state) => {
-          const exists = state.items.some((task) => task.id === id);
-          if (!exists) {
-            return [false, state];
-          }
-          return [
-            true,
-            {
-              ...state,
-              items: state.items.filter((task) => task.id !== id),
-            },
-          ];
-        });
+        const deleted = yield* Ref.modify(stateRef, (state) => removeTask(state, id));
         if (!deleted) {
           return yield* new TaskNotFound({ id });
         }

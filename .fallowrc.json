@@ -34,5 +34,8 @@
   "duplication": {
     "minOccurrences": 2
   },
+  "health": {
+    "maxFileLines": 300
+  },
   "rules": {}
 }
